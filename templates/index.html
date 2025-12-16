@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSM Image Restoration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="main-container">
+        <header>
+            <h1><i class="fa-solid fa-wand-magic-sparkles"></i> LSM Restoration</h1>
+            <p>Simulasi Kerusakan & Perbaikan Citra</p>
+        </header>
+
+        <div class="card">
+            <div class="upload-area">
+                <input type="file" id="upload" accept="image/*" hidden>
+                <label for="upload" class="upload-label">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <span id="file-name">Pilih Gambar Referensi (Original)</span>
+                </label>
+            </div>
+
+            <button id="processBtn" onclick="processImage()" disabled>
+                Mulai Simulasi (Rusak & Perbaiki)
+            </button>
+
+            <div class="result-grid">
+                
+                <div class="img-box">
+                    <span class="badge original">1. Asli (Input)</span>
+                    <img id="preview" src="https://via.placeholder.com/300x200?text=Input" alt="Preview">
+                </div>
+
+                <div class="img-box">
+                    <span class="badge damaged">2. Dirusak Python</span>
+                    <div id="loader-damaged" class="loader hidden"></div>
+                    <img id="img-damaged" class="hidden" alt="Rusak">
+                </div>
+                
+                <div class="img-box">
+                    <span class="badge result">3. Hasil Perbaikan</span>
+                    <div id="loader-result" class="loader hidden"></div>
+                    <img id="img-result" class="hidden" alt="Hasil">
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
